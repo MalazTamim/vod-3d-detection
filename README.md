@@ -16,14 +16,14 @@ a multi-scan radar loader and the LXL model. All models below were trained on on
 
 VoD validation set (1,296 frames), final training epoch of every model.
 
-| Model | Input | Config | Epochs | Batch | FPS ↑ | mAP entire area ↑ | mAP RoI ↑ |
-|---|---|---|---|---|---|---|---|
-| BEVDet-R50 | Camera | [bevdet_r50_vod.py](configs/vod/bevdet_r50_vod.py) | 24 | 64 | 39.2 | 13.48 | 32.69 |
-| PointPillars | Radar, 1 scan | [pp_radar1_vod.py](configs/vod/pp_radar1_vod.py) | 40 | 64 | **88.8** | 41.39 | 64.85 |
-| PointPillars | Radar, 5 scans | [pp_radar5_vod.py](configs/vod/pp_radar5_vod.py) | 40 | 64 | 86.0 | 45.34 | 67.62 |
-| PointPillars | LiDAR | [pp_lidar_vod.py](configs/vod/pp_lidar_vod.py) | 40 | 64 | 27.1 | **58.85** | **79.40** |
-| LXL<sup>†</sup> | Camera + radar, 5 scans | [lxl_vod.py](configs/vod/lxl_vod.py) | 80 | 6 | 13.3 | 54.23 | 70.78 |
-| *LXL, as reported in the paper* | *Camera + radar, 5 scans* | | | | | *56.31* | *72.93* |
+| Model | Input | Config | Weights | Epochs | Batch | FPS ↑ | mAP entire area ↑ | mAP RoI ↑ |
+|---|---|---|---|---|---|---|---|---|
+| BEVDet-R50 | Camera | [bevdet_r50_vod.py](configs/vod/bevdet_r50_vod.py) | [download](https://drive.google.com/file/d/1yyp_goMWpBm08ssg7-fVe0SomlzotSra/view) | 24 | 64 | 39.2 | 13.48 | 32.69 |
+| PointPillars | Radar, 1 scan | [pp_radar1_vod.py](configs/vod/pp_radar1_vod.py) | [download](https://drive.google.com/file/d/16wDC2OlZjaVsX4alGYHn09-tNnTvZkqV/view) | 40 | 64 | **88.8** | 41.39 | 64.85 |
+| PointPillars | Radar, 5 scans | [pp_radar5_vod.py](configs/vod/pp_radar5_vod.py) | [download](https://drive.google.com/file/d/1uNIPRK8mgHWeUCj-VeO-ddVNeAN5AS7X/view) | 40 | 64 | 86.0 | 45.34 | 67.62 |
+| PointPillars | LiDAR | [pp_lidar_vod.py](configs/vod/pp_lidar_vod.py) | [download](https://drive.google.com/file/d/1AOiK1jD1cvKn36wFl7ZmdE7RhtsXt3Al/view) | 40 | 64 | 27.1 | **58.85** | **79.40** |
+| LXL<sup>†</sup> | Camera + radar, 5 scans | [lxl_vod.py](configs/vod/lxl_vod.py) | [download](https://drive.google.com/file/d/1OagJZ4VL_ZRvDMW9e6Lo7S4XwCpTRRsZ/view) | 80 | 6 | 13.3 | 54.23 | 70.78 |
+| *LXL, as reported in the paper* | *Camera + radar, 5 scans* | | | | | | *56.31* | *72.93* |
 
 Average precision per class (%):
 
@@ -45,6 +45,9 @@ Average precision per class (%):
   500 validation frames (the first five as warm-up), median of three runs, all models on the same GPU.
 - <sup>†</sup>LXL follows its official recipe, with one change: the view transformation runs in FP32 instead of the
   released FP16, which overflowed and diverged to NaN in epoch 4 of our run.
+- **Checkpoints:** the *Weights* links ([all on Google Drive](https://drive.google.com/drive/folders/1HAHbv5HuL9MWri9eD-5EjN3sWV3QaGpX))
+  are the final checkpoints behind these numbers. Save one as `work_dirs/<config name>/epoch_<epochs>.pth`, e.g.
+  `work_dirs/pp_lidar_vod/epoch_40.pth`, and the commands in [Train and evaluate](#train-and-evaluate) run unchanged.
 - **Reproducing the numbers:** the table shows the evaluation run during training. Evaluating the same final
   checkpoints again with `tools/test.py` / `tools/test_v2.py` gives identical results for LXL and differs by at most
   0.05 mAP for PointPillars and 0.23 mAP for BEVDet.
