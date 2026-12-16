@@ -1,0 +1,42 @@
+name: my_env  # You can change the name as you prefer
+
+channels:
+  - pytorch
+  - defaults
+
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+    - mmcv-full==1.5.3
+    - mmseg==0.11.0
+    - mmdet==2.25.1
+    - lyft_dataset_sdk
+    - networkx==2.2
+    - numba==0.53.0
+    - numpy
+    - nuscenes-devkit
+    - onnxruntime-gpu==1.8.1
+    - pycuda
+    - plyfile
+    - scikit-image
+    - tensorboard
+    - trimesh==2.35.39
+    - torch==1.10.0
+    - torchvision==0.11.0
+
+  - cudatoolkit=11.3
+  - pip:
+    - cython
+    - ninja
+    - ipython
+    - pyyaml
+    - typing
+    - typing_extensions
+    - mkl
+    - mkl-include
+
+
+  - cmake  # Assuming you need this for building
+
+  # Add any other necessary dependencies here

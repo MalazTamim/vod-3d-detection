@@ -1,0 +1,39 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+
+# Data, weights and run outputs: not in git (data/ holds a link to the VoD dataset,
+# ckpts/ the pretrained and trained weights; publish weights as GitHub release assets)
+data/
+ckpts/
+work_dirs
+wandb/
+*.pth
+*.log
+*.log.json
+
+# LaTeX report (kept out of the code repo)
+report_v2/
+
+# Editors
+.vscode/
+.idea/
+
+# Config variants kept locally (not behind any report number; exact copies also in each run's work dir)
+configs/vod/archive/
+
+# Exported predictions for the figures (README, Visualizations)
+vis/
+
+# Links pip install -e creates (mmdet3d keeps them out of git too)
+mmdet3d/.mim
+
+# Our cluster scripts, logs and change log (local only)
+repro/
+
+# mmdet3d CI, issue templates and citation (not for this repo)
+.github/
+CITATION.cff
